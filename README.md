@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project demonstrates a basic Continuous Integration and Continuous Deployment (CI/CD) pipeline using **Jenkins** and **Docker**. A simple Flask web application is automatically built, tested, and deployed through a Jenkins pipeline defined in a `Jenkinsfile`.
+This project demonstrates a basic Continuous Integration and Continuous Deployment (CI/CD) pipeline using **Jenkins** and **Docker**. A simple Flask web application is automatically built, tested, and deployed through a Jenkins pipeline defined in a **Jenkinsfile**.
 
 This project was completed as **Task 2** of the **Elevate Labs DevOps Internship**.
 
@@ -11,9 +11,9 @@ This project was completed as **Task 2** of the **Elevate Labs DevOps Internship
 ## Objectives
 
 - Automate the application build process using Jenkins.
-- Perform a basic application validation step.
+- Validate the application before deployment.
 - Deploy the application as a Docker container.
-- Understand the fundamentals of CI/CD pipelines.
+- Understand the fundamentals of CI/CD automation.
 
 ---
 
@@ -30,7 +30,7 @@ This project was completed as **Task 2** of the **Elevate Labs DevOps Internship
 
 ## Project Structure
 
-```
+```text
 Jenkins-CICD/
 │
 ├── screenshots/
@@ -48,34 +48,47 @@ Jenkins-CICD/
 
 ---
 
+## Features
+
+- Automated CI/CD pipeline using Jenkins
+- Docker-based application deployment
+- Source code managed with GitHub
+- Automatic SCM polling for new commits
+- Basic application validation before deployment
+
+---
+
 ## Jenkins Pipeline Stages
 
 ### Build
+
 - Builds the Docker image for the Flask application.
 
 ### Test
-- Performs a Python syntax validation using:
+
+- Performs Python syntax validation using:
 
 ```bash
 python -m py_compile app.py
 ```
 
 ### Deploy
-- Stops any existing container.
+
+- Stops the existing container (if available).
 - Removes the old container.
-- Starts a new Docker container running the application.
+- Deploys a new Docker container running the latest application.
 
 ---
 
 ## Docker Commands Used
 
-### Build Image
+### Build Docker Image
 
 ```bash
 docker build -t jenkins-cicd-app .
 ```
 
-### Run Container
+### Run Docker Container
 
 ```bash
 docker run -d -p 5000:5000 --name jenkins-cicd-container jenkins-cicd-app
@@ -88,10 +101,11 @@ docker run -d -p 5000:5000 --name jenkins-cicd-container jenkins-cicd-app
 - Jenkins installed on Windows
 - Pipeline Job
 - Pipeline configured using **Pipeline Script from SCM**
-- Source Code Management: Git
-- Repository: GitHub
+- Source Code Management: **Git**
+- Repository hosted on **GitHub**
 - Branch: `main`
 - Jenkinsfile stored in the repository
+- Automatic pipeline trigger using **Poll SCM**
 
 ---
 
@@ -99,13 +113,13 @@ docker run -d -p 5000:5000 --name jenkins-cicd-container jenkins-cicd-app
 
 The Flask application displays:
 
-```
+```text
 Hello from Jenkins CI/CD Pipeline!
 ```
 
 The application is accessible at:
 
-```
+```text
 http://localhost:5000
 ```
 
@@ -139,22 +153,15 @@ http://localhost:5000
 
 ## Outcome
 
-Successfully implemented a Jenkins CI/CD pipeline that automatically:
+Successfully implemented a CI/CD pipeline using Jenkins and Docker that:
 
-- Retrieves source code from GitHub
-- Builds a Docker image
-- Validates the application
-- Deploys the application inside a Docker container
+- Retrieves the latest source code from GitHub.
+- Builds the Docker image automatically.
+- Performs application validation.
+- Deploys the application inside a Docker container.
+- Supports automatic build execution through Jenkins SCM polling.
 
-This project demonstrates the fundamentals of CI/CD automation using Jenkins and Docker.
-
----
-
-## Repository
-
-GitHub Repository:
-
-**https://github.com/shohith-git/jenkins-cicd**
+This project demonstrates the core concepts of Continuous Integration and Continuous Deployment using Jenkins, Docker, Git, and GitHub.
 
 ---
 
